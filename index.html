@@ -2603,7 +2603,7 @@
                 <label for="sitio-web">No rellenes este campo</label>
                 <input id="sitio-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <input type="hidden" name="_subject" value="Nuevo mensaje desde el portfolio">
+              <input type="hidden" name="subject" value="Nuevo mensaje desde el portfolio">
 
               <div>
                 <button class="btn btn--primary" type="submit">
@@ -3229,6 +3229,7 @@
       const fallbackEmail = form.dataset.email;
       const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       const MIN_MESSAGE = 20;
+      const SEND_TIMEOUT = 15000;
       let sending = false;
 
       const validators = {
@@ -3278,7 +3279,9 @@
           if (field.value.trim() !== '' || field.hasAttribute('aria-invalid')) validateField(field);
         });
         field.addEventListener('input', () => {
-          if (field.hasAttribute('aria-invalid')) validateField(field);
+          if (!field.hasAttribute('aria-invalid')) return;
+          validateField(field);
+          if (!fields.some((item) => item.hasAttribute('aria-invalid'))) setFormStatus('');
         });
       });
 
@@ -3296,8 +3299,11 @@
           return;
         }
 
-        // Honeypot: si un bot lo rellena, no se envía
-        if (form.elements._gotcha && form.elements._gotcha.value) return;
+        // Honeypot: si está relleno no se envía, pero se avisa por si fue el autorrelleno del navegador
+        if (form.elements._gotcha.value) {
+          setFormStatus(`No se ha podido enviar el mensaje. Escríbeme a ${fallbackEmail}.`, 'error');
+          return;
+        }
 
         if (form.action.includes('TU_ID_DE_FORMULARIO')) {
           setFormStatus(`El formulario aún no está conectado. Mientras tanto, escríbeme a ${fallbackEmail}.`, 'error');
@@ -3312,6 +3318,7 @@
             method: 'POST',
             body: new FormData(form),
             headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(SEND_TIMEOUT),
           });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
