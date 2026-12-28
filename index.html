@@ -2575,18 +2575,7 @@
 
           <div class="contact__form-wrap reveal" style="--i: 1">
             <h3 class="contact__form-title">Escríbeme</h3>
-            <!-- PROVISIONAL: mientras no haya ID de Formspree se ofrece solo el email y el formulario queda oculto -->
-            <div class="form" data-provisional>
-              <p>Cuéntame la oferta o el proyecto por email.</p>
-              <div>
-                <a class="btn btn--primary" href="mailto:lucasperezfernandez0@gmail.com">
-                  Enviar un email
-                  <svg class="icon icon--right" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>
-                </a>
-              </div>
-            </div>
-            <!-- REEMPLAZAR: sustituye TU_ID_DE_FORMULARIO por el ID de tu formulario de Formspree -->
-            <form class="form" action="https://formspree.io/f/TU_ID_DE_FORMULARIO" method="POST" data-contact-form data-email="lucasperezfernandez0@gmail.com" hidden>
+            <form class="form" action="https://formspree.io/f/xqpbnpzg" method="POST" data-contact-form data-email="lucasperezfernandez0@gmail.com">
               <p class="form__note">Todos los campos son obligatorios.</p>
 
               <div class="field">
@@ -3312,11 +3301,6 @@
         // Honeypot: si está relleno no se envía, pero se avisa por si fue el autorrelleno del navegador
         if (form.elements._gotcha.value) {
           setFormStatus(`No se ha podido enviar el mensaje. Escríbeme a ${fallbackEmail}.`, 'error');
-          return;
-        }
-
-        if (form.action.includes('TU_ID_DE_FORMULARIO')) {
-          setFormStatus(`El formulario aún no está conectado. Mientras tanto, escríbeme a ${fallbackEmail}.`, 'error');
           return;
         }
 
